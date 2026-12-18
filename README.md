@@ -1,6 +1,6 @@
 # PostgreSQL + pgvector + VectorChord
 
-PostgreSQL 19 with [pgvector 0.8.7](https://github.com/pgvector/pgvector) and
+PostgreSQL 19 with [pgvector 1.0.0](https://github.com/pgvector/pgvector) and
 [VectorChord 1.5.0](https://github.com/pgsty/vchord), for Immich and homelabs.
 AMD64 and ARM64. Coming from PostgreSQL 18? See
 [Upgrade from PostgreSQL 18](#upgrade-from-postgresql-18).
@@ -53,13 +53,11 @@ CREATE EXTENSION earthdistance CASCADE;
 
 Attach Immich to the Docker network `postgres-pgvector-vectorchord_default` (declared
 as `external: true` in its Compose file) and connect to `db:5432`. Immich requires
-pgvector below 1 and VectorChord below 2; see Immich's
+pgvector below 2 and VectorChord below 2; see Immich's
 [standalone PostgreSQL guide](https://docs.immich.app/administration/postgres-standalone/).
 
-Immich v3.4.2 runs on PostgreSQL 19, but its built-in database backups and restores
-do not: it only bundles `pg_dump` for PostgreSQL 14 to 18. Back up with the
-`pg_dump` command in [Backups and updates](#backups-and-updates), or stay on `18`
-until Immich supports 19.
+The `19` image needs Immich v4.0.0 or later. Immich v3 rejects pgvector 1, so stay on
+`18` until you update Immich.
 
 ## Backups and updates
 

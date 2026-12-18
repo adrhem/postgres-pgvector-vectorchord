@@ -54,11 +54,11 @@ DROP INDEX smoke_hnsw_idx;
 CREATE INDEX smoke_vchord_idx ON smoke_vectors USING vchordrq (embedding vector_l2_ops);
 \endif
 
--- Immich requires pgvector < 1.
+-- Immich v4 requires pgvector < 2.
 DO $$
 BEGIN
-    IF ((SELECT extversion FROM pg_extension WHERE extname = 'vector') ~ '^0\.') IS NOT TRUE THEN
-        RAISE EXCEPTION 'Immich requires pgvector < 1';
+    IF ((SELECT extversion FROM pg_extension WHERE extname = 'vector') ~ '^[01]\.') IS NOT TRUE THEN
+        RAISE EXCEPTION 'Immich requires pgvector < 2';
     END IF;
 END;
 $$;

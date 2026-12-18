@@ -65,7 +65,7 @@ jobs:
             fi
           fi
           if dpkg --compare-versions "$pgvector_latest" gt "$pgvector_current"; then
-            body+=("- pgvector \`$pgvector_current\` → \`$pgvector_latest\` (PGDG \`postgresql-${pg_major}-pgvector\`). Update \`PGVECTOR_VERSION\`. Immich requires pgvector < 1.")
+            body+=("- pgvector \`$pgvector_current\` → \`$pgvector_latest\` (PGDG \`postgresql-${pg_major}-pgvector\`). Update \`PGVECTOR_VERSION\`. Immich requires pgvector < 2.")
           fi
           [ "${#body[@]}" -gt 0 ] || exit 0
           body+=("" "A new extension version needs a major image version bump.")
